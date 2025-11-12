@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你的审美光谱</title>
+    <!-- 1. 引入 ECharts 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        /* 2. 设置全屏样式 */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: #f5f7fa; /* 一个柔和的背景色 */
+        }
+        #main {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- 3. 为 ECharts 准备一个具备大小（全屏）的 DOM -->
+    <div id="main"></div>
+
+    <script type="text/javascript">
+        // 4. 初始化 echarts 实例
+        var myChart = echarts.init(document.getElementById('main'));
+
+        // 5. 指定图表的配置项和数据
+        var option = {
+            // 标题样式（可选）
+            title: {
+                text: '你的审美光谱',
+                left: 'center',
+                textStyle: {
+                    color: '#333',
+                    fontSize: 20
+                }
+            },
+            // 图例，显示不同的审美倾向（可选）
+            legend: {
+                data: ['前卫现代型'],
+                bottom: 10 // 放在底部
+            },
+            // 雷达图的坐标系配置
+            radar: {
+                // 形状，默认为多边形。可选：'polygon'（多边形） 或 'circle'（圆形）
+                shape: 'polygon',
+                // 雷达图的指示器，用来指定雷达图中的多个变量（维度）
+                indicator: [
+                    { name: '写实', max: 100 },
+                    { name: '抽象', max: 100 },
+                    { name: '秩序', max: 100 },
+                    { name: '自由', max: 100 },
+                    { name: '自然', max: 100 },
+                    { name: '人造', max: 100 }
+                ],
+                // 雷达图绘制风格，可选 'area'（填充） 或 'line'（线）
+                areaStyle: {},
+                axisName: {
+                    color: '#333'
+                },
+                splitArea: {
+                    show: true,
+                    areaStyle: {
+                        color: ['rgba(255,255,255,0.7)', 'rgba(200,200,200,0.2)'] // 背景网格颜色
+                    }
+                }
+            },
+            // 系列列表
+            series: [{
+                name: '审美倾向',
+                type: 'radar',
+                // 系列数据，这里我们预置了一套数据
+                data: [
+                    {
+                        value: [30, 90, 40, 85, 20, 95],
+                        name: '前卫现代型',
+                        areaStyle: { color: 'rgba(255, 107, 107, 0.6)' },
+                        lineStyle: { color: 'rgba(255, 107, 107, 0.8)', width: 2 },
+                        symbol: 'circle',
+                        symbolSize: 5
+                    }
+                ]
+            }]
+        };
+
+        // 6. 使用刚指定的配置项和数据显示图表。
+        myChart.setOption(option);
+
+        // 7. 响应窗口变化，使图表始终保持全屏
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI创作 - 光影匠心</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        h1 {
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        input[type="text"] {
+            width: 70%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        .loading {
+            display: none;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .result {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .generated-image {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .generated-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .prompt-display {
+            margin-top: 15px;
+            font-style: italic;
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ AI创意工坊</h1>
+        <p>描述你心中的画面，让AI为你创作</p>
+        
+        <div class="input-group">
+            <input type="text" id="promptInput" placeholder="例如：未来感的粮仓、机械蝴蝶、会飞的房子...">
+            <button onclick="generateArt()">开始创作</button>
+        </div>
+        
+        <div class="loading" id="loading">
+            AI正在努力创作中...（这通常需要10-30秒）
+        </div>
+        
+        <div class="result" id="result">
+            <img class="generated-image" id="generatedImage" src="" alt="AI生成的作品">
+            <div class="prompt-display" id="promptDisplay"></div>
+        </div>
+    </div>
+
+    <script>
+        // 预先生成的AI图片URL数组
+        const preGeneratedImages = [
+            {
+                url: "https://s21.ax1x.com/2025/11/12/pZCaDB9.png",
+                prompt: "未来感的粮仓"
+            },
+            {
+                url: "https://s21.ax1x.com/2025/11/12/pZCwSMD.png", 
+                prompt: "机械蝴蝶"
+            },
+            {
+                url: "https://s21.ax1x.com/2025/11/12/pZCaxBj.png",
+                prompt: "会飞的房子"
+            },
+            {
+                url: "https://s21.ax1x.com/2025/11/12/pZCdnER.png",
+                prompt: "数字麦田"
+            },
+            {
+                url: "https://s21.ax1x.com/2025/11/12/pZCd6bj.png",
+                prompt: "光影交响曲"
+            }
+        ];
+        
+        function generateArt() {
+            const promptInput = document.getElementById('promptInput');
+            const loading = document.getElementById('loading');
+            const result = document.getElementById('result');
+            const generatedImage = document.getElementById('generatedImage');
+            const promptDisplay = document.getElementById('promptDisplay');
+            
+            const userPrompt = promptInput.value.trim();
+            
+            // 如果用户没有输入，使用默认提示
+            const displayPrompt = userPrompt || "创意艺术作品";
+            
+            // 显示加载状态
+            loading.style.display = 'block';
+            result.style.display = 'none';
+            
+            // 模拟AI生成的时间（1-3秒随机）
+            const delay = 1000 + Math.random() * 2000;
+            
+            setTimeout(() => {
+                // 从预生成的图片中随机选择一张
+                const randomIndex = Math.floor(Math.random() * preGeneratedImages.length);
+                const selectedImage = preGeneratedImages[randomIndex];
+                
+                // 设置图片和提示文本
+                generatedImage.src = selectedImage.url;
+                promptDisplay.textContent = `提示词: "${displayPrompt}"`;
+                
+                // 隐藏加载状态，显示结果
+                loading.style.display = 'none';
+                result.style.display = 'block';
+                
+                // 添加一个简单的动画效果
+                generatedImage.style.opacity = '0';
+                setTimeout(() => {
+                    generatedImage.style.opacity = '1';
+                    generatedImage.style.transition = 'opacity 0.5s ease';
+                }, 50);
+                
+            }, delay);
+        }
+        
+        // 允许用户按回车键触发生成
+        document.getElementById('promptInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateArt();
+            }
+        });
+        
+        // 页面加载时随机显示一张图片作为示例
+        window.onload = function() {
+            const randomIndex = Math.floor(Math.random() * preGeneratedImages.length);
+            const exampleImage = preGeneratedImages[randomIndex];
+            document.getElementById('generatedImage').src = exampleImage.url;
+        };
+    </script>
+</body>
+</html>
